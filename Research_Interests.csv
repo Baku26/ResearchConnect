@@ -1,0 +1,51 @@
+Interest ID,Interest Name,Primary Department Area
+INT001,Machine Learning,Computer Science
+INT002,Natural Language Processing,Computer Science
+INT003,Cybersecurity,Computer Science
+INT004,Software Engineering,Computer Science
+INT005,Computer Vision,Computer Science
+INT006,Genetics,Biology
+INT007,Microbiology,Biology
+INT008,Cell Biology,Biology
+INT009,Evolutionary Biology,Biology
+INT010,Plant Physiology,Biology
+INT011,Marine Ecology,Marine Science
+INT012,Oceanography,Marine Science
+INT013,Fisheries Science,Marine Science
+INT014,Coral Reef Biology,Marine Science
+INT015,Marine Mammal Conservation,Marine Science
+INT016,Climate Modeling,Environmental Science
+INT017,Environmental Toxicology,Environmental Science
+INT018,Renewable Energy Systems,Environmental Science
+INT019,Wetland Restoration,Environmental Science
+INT020,Water Quality,Environmental Science
+INT021,Cognitive Psychology,Psychology
+INT022,Developmental Psychology,Psychology
+INT023,Behavioral Neuroscience,Psychology
+INT024,Social Psychology,Psychology
+INT025,Mental Health Interventions,Psychology
+INT026,Public Health,Health Sciences
+INT027,Epidemiology,Health Sciences
+INT028,Nutrition Science,Health Sciences
+INT029,Telehealth,Health Sciences
+INT030,Rehabilitation Science,Health Sciences
+INT031,Supply Chain Management,Business Administration
+INT032,Entrepreneurship,Business Administration
+INT033,Consumer Behavior,Business Administration
+INT034,Financial Analytics,Business Administration
+INT035,Organizational Leadership,Business Administration
+INT036,Juvenile Justice,Criminal Justice
+INT037,Crime Prevention,Criminal Justice
+INT038,Forensic Science,Criminal Justice
+INT039,Criminal Justice Policy,Criminal Justice
+INT040,Policing Practices,Criminal Justice
+INT041,Digital Humanities,Liberal Studies
+INT042,Cultural Studies,Liberal Studies
+INT043,Ethics of Technology,Liberal Studies
+INT044,Community Engagement,Liberal Studies
+INT045,Media Studies,Liberal Studies
+INT046,Applied Statistics,Mathematics
+INT047,Optimization,Mathematics
+INT048,Mathematical Modeling,Mathematics
+INT049,Graph Theory,Mathematics
+INT050,Number Theory,Mathematics
