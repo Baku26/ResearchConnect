@@ -23,7 +23,7 @@ public class IndexTree {
 			
 		}
  		
-	}
+	
 	public void addOccurrence(int line) {
 		count++;
 		if(!lines.contains(line)) {
@@ -33,14 +33,14 @@ public class IndexTree {
 	}
 	@Override
 	public int compareTo(Word other) {
-		return this.w.comparTo(other.w);
+		return this.w.compareTo(other.w);
 		
 	
 }
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
-		sb.append(w).append("(").append(count).append("):);");
+		sb.append(w).append("(").append(count).append("):)");
 		for(int i = 0; i < lines.size(); i++) {
 			sb.append(lines.get(i));
 			if(i < lines.size() - 1) {
@@ -50,7 +50,8 @@ public class IndexTree {
 		return sb.toString();
 		
 	}
-}
+} // word class ends here
+
 
    // instance variable for the binary search tree
 private BinarySearchTree<Word> index;
@@ -59,24 +60,26 @@ private BinarySearchTree<Word> index;
 public IndexTree(String filename) {
 	index = new BinarySearchTree<>();
 	
-	try(Scanner fileScanner = new Scanner(new File(filename)));
+	try(Scanner fileScanner = new Scanner(new File(filename))) {
 			int lineNumber = 0;
 			while(fileScanner.hasNextLine()) {
             lineNumber++;
 			String line = fileScanner.nextLine();
-			StringTokenizer = new StringTokenizer(line);
+			StringTokenizer tokenizer = new StringTokenizer(line);
 			
 			while(tokenizer.hasMoreTokens()) {
 				String token = tokenizer.nextToken().toLowerCase();
-				addRecord(token, lineNumber);
+				if(!token.isEmpty()) {
+                addRecord(token, lineNumber);
 			}
 		}
+    } 
+  }
 			catch(FileNotFoundException e) {
-				System.err.println("Error: file not found " + filename );
-				
-			}
-	
+			System.err.println("Error: file not found " + filename );
+				}
 }
+	
 public void addRecord(String w, int line) {
 	Word target = new Word(w, line);
 	Word existing = index.find(target);
