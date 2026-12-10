@@ -1,0 +1,97 @@
+
+package researchconnect;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.StringTokenizer; 
+
+public class IndexTree {
+	
+	// inner word class representing a unique word 
+	private static class Word implements Comparable<Word> {
+		private String w;
+		private int count;
+		private ArrayList<Integer> lines;
+		
+		public Word(String w, int line) {
+			this.w = w;
+			this.count = 1;
+			this.lines = new ArrayList<>();
+			this.lines.add(line);
+			
+		}
+ 		
+	}
+	public void addOccurrenc(int line) {
+		count++;
+		if(!lines.contains(line)) {
+			lines.add(line);
+			
+		}
+	}
+	@Override
+	public int compareTo(Word other) {
+		return this.w.comparTo(other.w);
+		
+	
+}
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+		sb.append(w).append("(").append(count).append("):);");
+		for(int i = 0; i < lines.size(); i++) {
+			sb.append(lines.get(i));
+			if(i < lines.size() - 1) {
+				sb.append(",");
+			}
+		}
+		return sb.toString();
+		
+	}
+}
+
+   // instance variable for the binary search tree
+private BinarySearchTree<Word> index;
+
+//constructor reads file and populates at the index
+public IndexTree(String filename) {
+	index = new BinarySearchTree<>();
+	
+	try(Scanner fileScanner = new Scanner(new File(filename)));
+			int lineNumber = 0;
+			while(fileScanner.hasNextLine()) {
+			String line = fileScanner.hasNextLine();
+			StringTokenizer = new StringTokenizer(line);
+			
+			while(tokenizer.hasMoreTokens()) {
+				String token = tokenizer.nextToken().toLowerCase();
+				addRecord(token, lineNumber);
+			}
+		}
+			catch(FileNotFoundException e) {
+				System.err.println("Error: file not found " + filename );
+				
+			}
+	
+}
+public void addRecord(String w, int line) {
+	Word target = new Word(w, line);
+	Word existing = index.find(target);
+	
+	if(existing != null) {
+		existing.addOccurrence(line);
+	
+		}
+	else {
+		index.add(target);
+		
+	}
+
+}
+//prints the index alphabetically via in order traversal 
+public void printIndex() {
+	index.printOrderdData();
+}
+}
