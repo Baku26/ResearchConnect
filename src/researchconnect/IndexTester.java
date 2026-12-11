@@ -12,5 +12,5 @@ public class IndexTester {
       System.err.println("Error: could not find file" + filename + "'.");
     }
 
-  }
-} 
+  } // end main
+} // end class
