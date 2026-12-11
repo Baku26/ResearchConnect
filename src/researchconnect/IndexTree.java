@@ -80,31 +80,6 @@ public class IndexTree {
 		
 	}
 } // word class ends here
-/** searches the tree for an item matching the target
-*
-*@param target the item to search for
-*@return the matching item from the tree or null of not found
-*/
-	public E find(E target) {
-		return find(root, target);
-	}
-	// recurisve helper method to locate the target in a subtree
-	privte E find(Node<E> localRoot, E Target) {
-		if(localRoot == null) {
-			return null;
-		}
-		int compResult = target.compareTo(localRoot.data);
-		if(compResult == 0) {
-			return localRoot.data;
-		}
-		else if (compResult < 0) {
-			return find(localRoot.left, target);
-		}
-		else {
-			return find(localRoot.right, target);
-		}
-			
-			
 
    // instance variable for the binary search tree
 private BinarySearchTree<Word> index;
@@ -135,7 +110,7 @@ public IndexTree(String filename) throws FileNotFoundException {
 			catch(FileNotFoundException e) {
 			System.err.println("Error: file not found " + filename );
 				}
-fileScanner.close();
+
 
 }
 
