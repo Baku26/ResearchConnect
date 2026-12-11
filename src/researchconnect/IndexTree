@@ -6,10 +6,18 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.StringTokenizer; 
+import java.util.List;
 
 public class IndexTree {
 	
 	// inner word class representing a unique word 
+/** 
+*construct a word object for its first occurance 
+*
+* @param w the word String 
+* @param line the number of the first occurance
+*/
+
 	private static class Word implements Comparable<Word> {
 		private String w;
 		private int count;
@@ -23,18 +31,39 @@ public class IndexTree {
 			
 		}
  		
-	
+	/** 
+    * increment the occurance count and records the number if its not listed
+    *
+     *@param line the number where the word appeared 
+*/
+
 	public void addOccurrence(int line) {
 		count++;
+// only add the line number if it not already in the line
+
 		if(!lines.contains(line)) {
 			lines.add(line);
 			
 		}
 	}
-	@Override
+
+/**
+*compare this word alphabetcally to another word
+*
+*@param other the other word to compare against
+*@return a negative integer, zero or positive integer as this word alphabetically less then, 
+* equal to or greater than the other
+*/
+
+@Override
 	public int compareTo(Word other) {
 		return this.w.compareTo(other.w);
-		
+	/**
+    * returns a formatted string to represent of the word
+     * count and line numbers 
+     * @return formated string happy(5): 1,5,15,20
+     */
+
 	
 }
 	@Override
@@ -57,28 +86,56 @@ public class IndexTree {
 private BinarySearchTree<Word> index;
 
 //constructor reads file and populates at the index
-public IndexTree(String filename) {
+public IndexTree(String filename) throws FileNotFoundException {
 	index = new BinarySearchTree<>();
 	
 	try(Scanner fileScanner = new Scanner(new File(filename))) {
-			int lineNumber = 0;
+			int lineNumber = 1;
 			while(fileScanner.hasNextLine()) {
-            lineNumber++;
+            
 			String line = fileScanner.nextLine();
 			StringTokenizer tokenizer = new StringTokenizer(line);
 			
 			while(tokenizer.hasMoreTokens()) {
 				String token = tokenizer.nextToken().toLowerCase();
-				if(!token.isEmpty()) {
-                addRecord(token, lineNumber);
+                String cleanWord = stripNonLetters(token);
+    //ignore tokens that contained only numbers or puncuation 
+				if(!cleanWord.isEmpty()) {
+                addRecord(cleanWord, lineNumber);
 			}
 		}
+           lineNumber++;
     } 
+    
   }
 			catch(FileNotFoundException e) {
 			System.err.println("Error: file not found " + filename );
 				}
+fileScanner.close();
+
 }
+
+//Helper method (Extra Credit) to remove punctuation 
+// and special characters
+private String stripNonLetters(String token) {
+StringBuilder cleaned = new StringBuilder();
+for(int i = 0; i < token.length(); i++) {
+char ch = token.charAt(i);
+if(Character.isLetter(ch)) {
+cleaned.append(ch);
+
+}
+}
+return cleaned.toString();
+}
+
+
+/**
+* adds a word occurence to the index updating an exisiting 
+* record or creating a new one 
+*@param w the word to record 
+*@param line the line number on which the word appeared 
+*/
 	
 public void addRecord(String w, int line) {
 	Word target = new Word(w, line);
@@ -89,7 +146,7 @@ public void addRecord(String w, int line) {
 	
 		}
 	else {
-		index.add(target);
+		index.add(target); // checking the BST uses .add or .insert
 		
 	}
 
