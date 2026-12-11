@@ -155,4 +155,4 @@ public void addRecord(String w, int line) {
 public void printIndex() {
 	index.printOrderedData();
 }
-}
+}  // ends class 
