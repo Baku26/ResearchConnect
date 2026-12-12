@@ -6,22 +6,26 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.StringTokenizer; 
-import java.util.List;
 
+import binarytree.BinarySearchTree;
+
+/**
+*builds and displays an alphabetical index of words and their line numbers
+*from a given text file
+*/
 public class IndexTree {
 	
 	// inner word class representing a unique word 
-/** 
-*construct a word object for its first occurance 
-*
-* @param w the word String 
-* @param line the number of the first occurance
-*/
 
 	private static class Word implements Comparable<Word> {
 		private String w;
 		private int count;
 		private ArrayList<Integer> lines;
+/** 
+*construct a word object for its first occurance 
+*@param w the word String 
+* @param line the number of the first occurance
+*/
 		
 		public Word(String w, int line) {
 			this.w = w;
@@ -58,33 +62,40 @@ public class IndexTree {
 @Override
 	public int compareTo(Word other) {
 		return this.w.compareTo(other.w);
-	/**
-    * returns a formatted string to represent of the word
-     * count and line numbers 
-     * @return formated string happy(5): 1,5,15,20
-     */
 
 	
 }
+
+		/**
+    * returns a formatted string to represent of the word
+     * count and line numbers 
+     * @return formated string (happy(5): 1, 5 ,15 ,20);
+     */
+		
 	@Override
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
-		sb.append(w).append("(").append(count).append("):)");
+		sb.append(w).append(" (").append(count).append("): ");
 		for(int i = 0; i < lines.size(); i++) {
 			sb.append(lines.get(i));
 			if(i < lines.size() - 1) {
-				sb.append(",");
+				sb.append(", ");
 			}
 		}
 		return sb.toString();
 		
 	}
-} // word class ends here
+} 
 
    // instance variable for the binary search tree
 private BinarySearchTree<Word> index;
 
-//constructor reads file and populates at the index
+/**
+* constructs an index tree by reading a text file and 
+* indexing every word by line number
+*@param filename the name or path of the textfile to read
+*@throws FileNotFoundException if the file cannot be open 
+*/
 public IndexTree(String filename) throws FileNotFoundException {
 	index = new BinarySearchTree<>();
 	
@@ -105,14 +116,10 @@ public IndexTree(String filename) throws FileNotFoundException {
 		}
            lineNumber++;
     } 
-    
-  }
-			catch(FileNotFoundException e) {
-			System.err.println("Error: file not found " + filename );
-				}
 
-
-}
+	}	
+}	
+		
 
 //Helper method (Extra Credit) to remove punctuation 
 // and special characters
@@ -150,7 +157,8 @@ public void addRecord(String w, int line) {
 	}
 
 }
-//prints the index alphabetically via in order traversal 
+/**prints the index alphabetically via in order traversal */
+
 public void printIndex() {
 	index.printOrderedData();
 }
